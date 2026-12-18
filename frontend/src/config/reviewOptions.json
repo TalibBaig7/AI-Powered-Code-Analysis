@@ -1,0 +1,195 @@
+{
+  "maxCodeChars": 20000,
+  "languages": [
+    {
+      "id": "javascript",
+      "label": "JavaScript",
+      "monaco": "javascript",
+      "prism": "javascript",
+      "ext": "js"
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript",
+      "monaco": "typescript",
+      "prism": "typescript",
+      "ext": "ts"
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "monaco": "python",
+      "prism": "python",
+      "ext": "py"
+    },
+    {
+      "id": "java",
+      "label": "Java",
+      "monaco": "java",
+      "prism": "java",
+      "ext": "java"
+    },
+    {
+      "id": "c",
+      "label": "C",
+      "monaco": "cpp",
+      "prism": "c",
+      "ext": "c"
+    },
+    {
+      "id": "cpp",
+      "label": "C++",
+      "monaco": "cpp",
+      "prism": "cpp",
+      "ext": "cpp"
+    },
+    {
+      "id": "csharp",
+      "label": "C#",
+      "monaco": "csharp",
+      "prism": "csharp",
+      "ext": "cs"
+    },
+    {
+      "id": "go",
+      "label": "Go",
+      "monaco": "go",
+      "prism": "go",
+      "ext": "go"
+    },
+    {
+      "id": "rust",
+      "label": "Rust",
+      "monaco": "rust",
+      "prism": "rust",
+      "ext": "rs"
+    },
+    {
+      "id": "php",
+      "label": "PHP",
+      "monaco": "php",
+      "prism": "php",
+      "ext": "php"
+    },
+    {
+      "id": "sql",
+      "label": "SQL",
+      "monaco": "sql",
+      "prism": "sql",
+      "ext": "sql"
+    },
+    {
+      "id": "html",
+      "label": "HTML",
+      "monaco": "html",
+      "prism": "markup",
+      "ext": "html"
+    },
+    {
+      "id": "css",
+      "label": "CSS",
+      "monaco": "css",
+      "prism": "css",
+      "ext": "css"
+    },
+    {
+      "id": "json",
+      "label": "JSON",
+      "monaco": "json",
+      "prism": "json",
+      "ext": "json"
+    }
+  ],
+  "modes": [
+    {
+      "id": "general",
+      "label": "General Code Review",
+      "description": "Overall quality, issues and improvements"
+    },
+    {
+      "id": "bugs",
+      "label": "Bug Detection",
+      "description": "Logic errors, edge cases and crashes"
+    },
+    {
+      "id": "security",
+      "label": "Security Review",
+      "description": "Vulnerabilities with severity and fixes"
+    },
+    {
+      "id": "performance",
+      "label": "Performance Optimization",
+      "description": "Bottlenecks, complexity and faster code"
+    },
+    {
+      "id": "explain",
+      "label": "Code Explanation",
+      "description": "What the code does, step by step"
+    },
+    {
+      "id": "refactor",
+      "label": "Code Refactoring",
+      "description": "Cleaner, idiomatic code with the same behaviour"
+    }
+  ],
+  "severities": [
+    {
+      "id": "critical",
+      "label": "Critical"
+    },
+    {
+      "id": "high",
+      "label": "High"
+    },
+    {
+      "id": "medium",
+      "label": "Medium"
+    },
+    {
+      "id": "low",
+      "label": "Low"
+    },
+    {
+      "id": "informational",
+      "label": "Informational"
+    }
+  ],
+  "categories": [
+    {
+      "id": "bug",
+      "label": "Bug"
+    },
+    {
+      "id": "security",
+      "label": "Security"
+    },
+    {
+      "id": "performance",
+      "label": "Performance"
+    },
+    {
+      "id": "error-handling",
+      "label": "Error handling"
+    },
+    {
+      "id": "maintainability",
+      "label": "Maintainability"
+    },
+    {
+      "id": "readability",
+      "label": "Readability"
+    },
+    {
+      "id": "best-practice",
+      "label": "Best practice"
+    },
+    {
+      "id": "documentation",
+      "label": "Documentation"
+    },
+    {
+      "id": "other",
+      "label": "Other"
+    }
+  ]
+}
