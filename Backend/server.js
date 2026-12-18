@@ -1,6 +1,9 @@
-require("dotenv").config();
-const app = require("./src/app.js");
+require('dotenv').config({ quiet: true });
+const { createApp } = require('./src/app.js');
+const { getConfig } = require('./src/config');
 
-app.listen(3000, () => {
-    console.log("Server is running on port http://localhost:3000");
+const { port, gemini } = getConfig();
+
+createApp().listen(port, () => {
+  console.log(`Server is running on http://localhost:${port} (model: ${gemini.model})`);
 });
