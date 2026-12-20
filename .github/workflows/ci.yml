@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (lint + tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Backend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      # Tests use local fake Gemini/Upstash servers: no secrets or real API calls.
+      - run: npm test
+
+  frontend:
+    name: Frontend (lint + tests + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      # Component/hook tests run in jsdom with fetch mocked: no backend or API calls.
+      - run: npm test
+      - run: npm run build
+
+  vercel-function:
+    name: Vercel function dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # Vercel installs the root package.json for the serverless function, so its
+      # runtime dependencies must match Backend/package.json.
+      - name: Root and Backend runtime dependencies match
+        run: |
+          node -e "
+            const root = require('./package.json').dependencies;
+            const backend = require('./Backend/package.json').dependencies;
+            if (JSON.stringify(root) !== JSON.stringify(backend)) {
+              console.error('Root dependencies:', root, '\nBackend dependencies:', backend);
+              process.exit(1);
+            }
+          "
+      - run: npm ci
+      - name: Function entry loads
+        run: node --input-type=module -e "const m = await import('./api/ai/get-review.js'); if (!m.config?.supportsResponseStreaming || typeof m.default?.listen !== 'function') process.exit(1);"
